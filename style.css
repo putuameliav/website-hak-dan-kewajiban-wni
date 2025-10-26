@@ -1,0 +1,599 @@
+/* =======================================================
+   🇮🇩 TEMA: Nasional Elegan (Times New Roman Refined)
+   ======================================================= */
+
+/* ====== RESET & BASE ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --merah: #d62828;
+  --merah-gelap: #9c0000;
+  --putih: #ffffff;
+  --abu: #f8f8f8;
+  --hitam: #1d1d1d;
+  --shadow: rgba(0, 0, 0, 0.15);
+  --radius: 12px;
+}
+
+/* ====== BODY ====== */
+body {
+  font-family: "Times New Roman", Times, serif;
+  color: var(--hitam);
+  background-color: var(--putih);
+  line-height: 1.75;
+  overflow-x: hidden;
+  letter-spacing: 0.3px;
+  font-size: 17px;
+}
+
+/* ====== HEADINGS ====== */
+h1, h2, h3, h4 {
+  font-family: "Times New Roman", Times, serif;
+  letter-spacing: 0.5px;
+  color: var(--merah);
+  text-transform: capitalize;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* ====== TRANSISI HALAMAN ====== */
+body.page-fade {
+  opacity: 1;
+  transition: opacity 0.6s ease-in-out;
+}
+body.fade-out {
+  opacity: 0;
+}
+
+/* ====== NAVBAR ====== */
+.nav {
+  background: linear-gradient(to right, var(--merah), var(--merah-gelap));
+  color: var(--putih);
+  box-shadow: 0 4px 12px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.brand:hover {
+  transform: scale(1.03);
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+}
+
+.brand-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  font-style: italic;
+}
+
+/* ====== MENU ====== */
+.menu {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.menu a {
+  color: var(--putih);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.3rem 0;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--putih);
+  transition: width 0.3s ease-in-out;
+}
+.menu a:hover::after {
+  width: 100%;
+}
+
+.cta {
+  background: var(--putih);
+  color: var(--merah);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.cta:hover {
+  background: #ffe9e9;
+  transform: translateY(-2px);
+}
+
+/* ====== HERO SECTION ====== */
+.hero {
+  position: relative;
+  height: 100vh;
+  color: var(--putih);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/background.jpg"); /* 🔹 GANTI DI SINI UNTUK MENGUBAH GAMBAR HERO */
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  filter: brightness(0.55);
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(214, 40, 40, 0.5), rgba(0, 0, 0, 0.65));
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  padding: 1.5rem;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--putih);
+}
+
+.lead {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  margin-bottom: 1.8rem;
+  color: #fff;
+  font-style: italic;
+}
+
+.hero-actions .btn {
+  display: inline-block;
+  margin: 0 0.4rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* ====== BUTTON STYLE (UPDATED) ====== */
+.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.8rem;
+  background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+  color: var(--putih);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #ff4444, var(--merah));
+  box-shadow: 0 8px 20px rgba(214, 40, 40, 0.35);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.25);
+}
+
+
+/* ====== SECTION UMUM ====== */
+.container {
+  max-width: 1000px;
+  margin: 5rem auto;
+  padding: 0 1rem;
+}
+
+.container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--merah);
+  font-weight: bold;
+}
+
+/* ====== GRID ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.2rem;
+}
+
+article {
+  background: var(--abu);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px var(--shadow);
+  transition: all 0.4s ease;
+  text-align: justify;
+  font-size: 1rem;
+}
+article:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 22px rgba(214, 40, 40, 0.25);
+  background: #fff7f7;
+}
+
+/* ====== DAFTAR MATERI (TIMELINE STYLE) ====== */
+.index-list {
+  position: relative;
+  list-style: none;
+  padding-left: 30px;
+  margin: 0 auto;
+  max-width: 700px;
+}
+
+.index-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--merah), #ff7b7b);
+  border-radius: 2px;
+}
+
+.index-list li {
+  position: relative;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.index-list li::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0.7rem;
+  width: 10px;
+  height: 10px;
+  background: var(--merah);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ffe5e5;
+}
+
+.index-list a {
+  display: block;
+  background: var(--abu);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  color: var(--hitam);
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  border-left: 5px solid transparent;
+}
+.index-list a:hover {
+  background: #fff5f5;
+  border-left: 5px solid var(--merah);
+  transform: translateX(8px);
+  box-shadow: 0 4px 15px rgba(214, 40, 40, 0.15);
+}
+
+/* ====== FOOTER ====== */
+.site-footer {
+  background: var(--merah);
+  color: var(--putih);
+  text-align: center;
+  padding: 1.2rem 0;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+  font-weight: 500;
+  box-shadow: 0 -4px 10px var(--shadow);
+}
+
+/* ====== ANIMASI ====== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== BAGIAN DAFTAR MATERI ====== */
+section.container.reveal:nth-of-type(2) {
+  background: linear-gradient(to bottom right, #fff5f5, #ffeaea);
+  padding: 3rem 1rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(214, 40, 40, 0.15);
+  margin-bottom: 5rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+section.container.reveal:nth-of-type(2):hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(214, 40, 40, 0.25);
+}
+
+section.container.reveal:nth-of-type(2) h2 {
+  text-align: center;
+  color: var(--merah-gelap);
+  margin-bottom: 2rem;
+  font-weight: bold;
+  text-shadow: 0 2px 3px rgba(255, 255, 255, 0.5);
+}
+
+.materi-box {
+  background: url("gambar/bgpinklucu.jpg") no-repeat center center/cover;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 800px;
+  margin: 50px auto;
+  text-align: left; /* 🔹 ubah dari center ke left */
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* overlay biar teks tetap kebaca */
+.materi-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 15px;
+  z-index: 0;
+}
+
+.materi-box h2 {
+  color: #000; /* 🔹 hitam pekat */
+}
+
+.materi-box .index-list {
+  position: relative;
+  z-index: 1;
+}
+
+.materi-box h3 {
+  font-size: 1rem; /* 🔹 kecil dari default (biasanya 1.17rem) */
+  font-weight: normal;
+  margin-top: 5px;
+  color: #f1f1f1;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* =======================================================
+   RESPONSIVE DESIGN
+   ======================================================= */
+
+/* 📱 HP kecil (max-width: 600px) */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .brand {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hero {
+    height: 80vh;
+    padding: 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content .lead {
+    font-size: 1rem;
+  }
+
+  .container {
+    margin: 3rem auto;
+    padding: 0 0.8rem;
+  }
+
+  section.container.reveal:nth-of-type(2) {
+    padding: 2rem 1rem;
+    margin: 2rem 0;
+  }
+
+  .materi-box {
+    padding: 20px;
+    margin: 30px 10px;
+  }
+
+  .materi-box h2 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .materi-box h3 {
+    font-size: 0.9rem;
+  }
+
+  .index-list {
+    padding-left: 20px;
+  }
+
+  .index-list a {
+    font-size: 0.95rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.3rem;
+  }
+
+  .site-footer {
+    font-size: 0.9rem;
+    padding: 1rem 0;
+  }
+}
+
+/* =======================================================
+   🧾 STYLE UNTUK HALAMAN SUBMATERI (pages/*.html)
+   ======================================================= */
+
+.page-content {
+  max-width: 900px;
+  margin: 5rem auto;
+  padding: 2rem 2.5rem;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  line-height: 1.8;
+  font-size: 1.05rem;
+  text-align: justify;
+  position: relative;
+}
+
+.page-content h2 {
+  color: var(--merah);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+}
+
+.page-content p {
+  margin-bottom: 1rem;
+}
+
+.page-content ul {
+  margin: 1rem 0 1rem 2rem;
+}
+
+.page-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* tombol next/selanjutnya */
+.page-content .btn {
+  display: inline-block;
+  margin-top: 2rem;
+  background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.page-content .btn:hover {
+  background: linear-gradient(135deg, #ff4444, var(--merah));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(214, 40, 40, 0.25);
+}
+
+
+/* 💻 Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+  .nav-inner {
+    padding: 0.8rem 1rem;
+  }
+
+  .menu {
+    gap: 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .materi-box {
+    max-width: 90%;
+  }
+}
+
+
+
+
+
